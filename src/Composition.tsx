@@ -1,8 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
-import { ThreeCanvas } from '@remotion/three';
 import { ScriptManifest } from './types';
-import { StockbridgeScene3D } from './scenes/StockbridgeScene3D';
+import { StockbridgeCanvasScene } from './scenes/StockbridgeCanvasScene';
 import { HudAndCaptions } from './components/HudAndCaptions';
 
 interface Props {
@@ -20,9 +19,7 @@ export const ExplainerComposition: React.FC<Props> = ({ manifest }) => {
   return (
     <AbsoluteFill style={{ backgroundColor: '#091122' }}>
       <Audio src={staticFile('narration.mp3')} />
-      <ThreeCanvas width={width} height={height} camera={{ fov: 42, position: [0, 0.3, 6] }}>
-        <StockbridgeScene3D beat={currentBeat} />
-      </ThreeCanvas>
+      <StockbridgeCanvasScene beat={currentBeat} width={width} height={height} />
       <HudAndCaptions beat={currentBeat} />
     </AbsoluteFill>
   );
