@@ -1,0 +1,47 @@
+name: Render Stockbridge Damper Explainer Video
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install system dependencies (FFmpeg & Chromium libs)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2
+
+      - name: Install Python TTS dependency
+        run: pip install edge-tts
+
+      - name: Install Node dependencies
+        run: npm install
+
+      - name: Generate built-in expressive narration & timing manifest
+        run: python scripts/generate-voiceover.py
+
+      - name: Render 1080x1920 vertical MP4 with Remotion + Three.js
+        run: npx remotion render src/index.ts StockbridgeDamper out/video.mp4 --gl=angle
+
+      - name: Upload rendered MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: stockbridge-damper-explainer
+          path: out/video.mp4
