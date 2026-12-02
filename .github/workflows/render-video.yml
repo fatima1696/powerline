@@ -31,7 +31,7 @@ jobs:
         run: pip install edge-tts
 
       - name: Install Node dependencies
-        run: npm install
+        run: npm install --legacy-peer-deps
 
       - name: Generate built-in expressive narration & timing manifest
         run: python scripts/generate-voiceover.py
