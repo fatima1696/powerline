@@ -7,6 +7,7 @@
     "render": "remotion render src/index.ts StockbridgeDamper out/video.mp4 --gl=angle"
   },
   "dependencies": {
+    "@react-three/fiber": "^8.17.10",
     "@remotion/cli": "^4.0.234",
     "@remotion/media-utils": "^4.0.234",
     "@remotion/three": "^4.0.234",
